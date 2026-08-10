@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js"></script> <!-- Theme.js sempre no topo -->
+
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PetTrace - Cadastrar Pet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* VARIÁVEIS - TEMA CLARO (PADRÃO) */
+        :root {
+            --marrom: #795548;
+            --rosa-claro: #FCE4EC;
+            --rosa-accent: #F06292;
+            --branco: #FFFFFF;
+            --preto: #212121;
+            --cinza-texto: #757575;
+            --cinza-fundo: #FAFAFA;
+            --border-input: #eeeeee;
+            --bg-input: #FFFFFF;
+        }
+
+        /* VARIÁVEIS - TEMA ESCURO */
+        html[data-theme="dark"], [data-theme="dark"] {
+            --marrom: #D7CCC8;
+            --rosa-claro: #3B1E28;
+            --rosa-accent: #F06292;
+            --branco: #1E1E1E;
+            --preto: #F1F1F1;
+            --cinza-texto: #B0B0B0;
+            --cinza-fundo: #121212;
+            --border-input: #333333;
+            --bg-input: #1E1E1E;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--cinza-fundo); 
+            padding-bottom: 100px; 
+            color: var(--preto); 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .app-header { 
+            background: var(--branco); 
+            padding: 40px 25px 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            color: var(--marrom); 
+            cursor: pointer;
+        }
+
+        .app-header h1 { 
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            color: var(--preto);
+        }
+
+        .form-container { padding: 25px; }
+
+        .input-group { 
+            margin-bottom: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+
+        .input-group label { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: var(--preto); 
+        }
+
+        .input-group input, 
+        .input-group select, 
+        .input-group textarea {
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid var(--border-input); 
+            border-radius: 15px; 
+            font-size: 1rem; 
+            outline: none; 
+            background-color: var(--bg-input);
+            color: var(--preto);
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: var(--cinza-texto);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus, 
+        .input-group textarea:focus { 
+            border-color: var(--rosa-accent); 
+        }
+
+        .file-label {
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px;
+            padding: 20px; 
+            border: 2px dashed var(--marrom); 
+            border-radius: 15px;
+            background: var(--branco); 
+            color: var(--marrom); 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .file-input { display: none; }
+
+        .btn-submit {
+            width: 100%; 
+            padding: 16px; 
+            background-color: var(--marrom); 
+            color: #FFFFFF;
+            border: none; 
+            border-radius: 50px; 
+            font-size: 1rem; 
+            font-weight: 700; 
+            cursor: pointer;
+            margin-top: 15px; 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ajuste de cor de botão no tema escuro */
+        html[data-theme="dark"] .btn-submit {
+            background-color: #8D6E63;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <button class="back-btn" onclick="history.back()"><i class="ph ph-caret-left"></i></button>
+        <h1>Cadastrar pet</h1>
+    </header>
+
+    <main class="form-container">
+        <form id="petForm">
+            <!-- Nome -->
+            <div class="input-group">
+                <label>Nome do Pet</label>
+                <input type="text" id="petNome" placeholder="Ex: Mel, Thor..." required>
+            </div>
+
+            <!-- Espécie -->
+            <div class="input-group">
+                <label>Espécie</label>
+                <select id="petEspecie" required>
+                    <option value="">Selecione a espécie</option>
+                    <option value="cao">Cão</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="outros">Outro</option>
+                </select>
+            </div>
+
+            <!-- Situação -->
+            <div class="input-group">
+                <label>Situação</label>
+                <select id="petSituacao" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="perdido">Perdido</option>
+                    <option value="encontrado">Encontrado</option>
+                    <option value="adocao">Para Adoção</option>
+                </select>
+            </div>
+
+            <!-- Faixa Etária -->
+            <div class="input-group">
+                <label>Faixa Etária</label>
+                <select id="petIdade" required>
+                    <option value="">Selecione a idade aproximada</option>
+                    <option value="Filhote">Filhote</option>
+                    <option value="Adulto">Adulto</option>
+                    <option value="Sênior">Sênior</option>
+                </select>
+            </div>
+
+            <!-- Localização -->
+            <div class="input-group">
+                <label>Localização (Rua, Bairro, Cidade)</label>
+                <input type="text" id="petLocalizacao" placeholder="Ex: Rua Augusta, Consolação, São Paulo" required>
+            </div>
+
+            <!-- Sexo (Opcional) -->
+            <div class="input-group">
+                <label>Sexo <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petSexo">
+                    <option value="">Não informado</option>
+                    <option value="macho">Macho</option>
+                    <option value="femea">Fêmea</option>
+                </select>
+            </div>
+
+            <!-- Porte (Opcional) -->
+            <div class="input-group">
+                <label>Porte <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petPorte">
+                    <option value="">Não informado</option>
+                    <option value="pequeno">Pequeno</option>
+                    <option value="medio">Médio</option>
+                    <option value="grande">Grande</option>
+                </select>
+            </div>
+
+            <!-- Saúde / Castrado (Opcional) -->
+            <div class="input-group">
+                <label>Saúde <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <select id="petCastrado">
+                    <option value="">Castrado? (Não informado)</option>
+                    <option value="sim">Sim, é castrado</option>
+                    <option value="nao">Não é castrado</option>
+                </select>
+            </div>
+
+            <!-- Foto do Pet -->
+            <div class="input-group">
+                <label>Foto do Pet <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <label for="fotoFile" class="file-label">
+                    <i class="ph ph-camera"></i> <span id="fotoLabelText">Escolher da Galeria</span>
+                </label>
+                <input type="file" id="fotoFile" class="file-input" accept="image/*">
+            </div>
+
+            <!-- Descrição / Características -->
+            <div class="input-group">
+                <label>Descrição / Características <small style="color: var(--cinza-texto); font-weight: normal;">(Opcional)</small></label>
+                <textarea id="petDescricao" rows="4" placeholder="Descreva marcas, coleira, temperamento..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">PUBLICAR PET</button>
+        </form>
+
+    </main>
+    
+    <script type="module" src="cadastro.js?v=99"></script>
+</body>
+</html>
